@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="10" fill="#1e1e1e"/>
+  <rect x="3" y="3" width="58" height="58" rx="8" fill="none" stroke="#3e3e3e" stroke-width="2"/>
+  <!-- Ableton-inspired vertical + horizontal bars -->
+  <g fill="#ff764d">
+    <rect x="12" y="16" width="4" height="32" rx="1"/>
+    <rect x="19" y="16" width="4" height="32" rx="1"/>
+    <rect x="26" y="16" width="4" height="32" rx="1"/>
+    <rect x="33" y="16" width="4" height="32" rx="1"/>
+  </g>
+  <g fill="#ffd24d">
+    <rect x="40" y="16" width="12" height="4" rx="1"/>
+    <rect x="40" y="25" width="12" height="4" rx="1"/>
+    <rect x="40" y="34" width="12" height="4" rx="1"/>
+    <rect x="40" y="43" width="12" height="4" rx="1"/>
+  </g>
+</svg>
