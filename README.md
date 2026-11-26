@@ -1,39 +1,48 @@
 # drunkseal.github.io
 
-Personal website and project showcase for **Ilia (`@drunkseal`)**, styled after **Ableton Live** (Dark Theme).
+Personal website and engineering portfolio for **Ilia (`@drunkseal`)**, styled with the clean, functional aesthetic of **Ableton Live (Light Theme)**.
 
-## Structure
+## Overview
 
-- `index.html` — Ableton Live DAW workspace shell (Transport bar, Browser, Session/Arrangement view, Mixer, Device Rack).
-- `css/ableton.css` — Ableton Live design system, clip colors, faders, rotary knobs, and responsive layout.
-- `js/data.js` — **Single source of truth** for projects, bio, education, hobbies, and links.
-- `js/audio.js` — Optional Web Audio API groove/synth engine triggered only when you click **Play** in the transport bar.
-- `js/app.js` — UI rendering, Session/Arrangement switching, EQ Eight interactive spectrum, oscilloscope, and Info View.
+A clean, modern personal portfolio showcasing open-source projects across:
+- **HPC & CFD:** GPU spectral-element (Flux Reconstruction P=3) compressible Navier-Stokes solvers (Rust + CUDA NVRTC runtime JIT).
+- **Linux Kernel & RT:** MSI Embedded Controller management kernel module (hwmon/sysfs), Orange Pi Zero 2 mainline 6.12 + PREEMPT_RT patchset.
+- **Bare-Metal & RTOS:** Zero-heap Cortex-M4F firmware (STM32F407VG) in C and Meson.
+- **Audio & DSP:** Sub-3ms real-time neural amp modeling with SSE YIN chromatic tuner (JNAM) and independent web radio (`lebruit.ir`).
+- **Embedded & Tools:** DRM/KMS & Wayland handheld launcher in Rust + Slint (Arkana), UDP wireless drawing tablet daemon (PaintStream).
+- **Personal Sections:** Dedicated Education, Hobbies, Technical Stack, and Contact sections.
 
-## Adding Personal Info (Education, Hobbies, Bio)
+## Ableton Live Light Styling
 
-Open `js/data.js` and edit the `PROFILE_INFO` and `PERSONAL_CLIPS` objects:
+- Warm light gray workspace surfaces (`#ebebeb`) with crisp 1px borders (`#d8d8d8`).
+- Signature Ableton accent palette:
+  - Orange: `#ff5500`
+  - Blue: `#0088cc`
+  - Green: `#1e9e4b`
+  - Purple: `#8241c8`
+  - Amber: `#d98200`
+- Ableton 4-bar / 4-slice glyph and geometric typography (Inter + JetBrains Mono).
 
-1. **`PROFILE_INFO`**: Update `name`, `tagline`, `location`, `email`, and social links.
-2. **`PERSONAL_CLIPS` -> `education`**: Replace the placeholder items in `highlights` and `specs` with your university, degree, timeline, and research focus.
-3. **`PERSONAL_CLIPS` -> `hobbies`**: Add your hobbies (e.g., guitar, audio synthesis, embedded tinkering, etc.).
-4. **`PROJECTS`**: Add, reorder, or edit project clips anytime.
+## Adding or Editing Personal Info (Education & Hobbies)
 
-No build step is needed — plain static ES modules deploy directly to GitHub Pages.
+All data is centralized in a single file:
+
+📁 **[`js/data.js`](./js/data.js)**
+
+1. **Education:** Edit the `EDUCATION` array (degree, institution, dates, research focus, bullet points).
+2. **Hobbies:** Edit the `HOBBIES` array (electric guitar, audio production, web radio, 3D printing, etc.).
+3. **Bio & Links:** Edit the `PROFILE` object (name, tagline, location, bio paragraphs).
+4. **Projects:** Edit or add objects in the `PROJECTS` array.
+
+No build step, compilers, or bundlers needed — plain static ES modules ready for GitHub Pages.
 
 ## Local Preview
 
 ```sh
 python3 -m http.server 8080
 ```
+Open [http://localhost:8080](http://localhost:8080) in your browser.
 
-Then open `http://localhost:8080`.
+## Deployment
 
-## Deploying to GitHub Pages
-
-1. Create an empty repository named `drunkseal.github.io` under `github.com/drunkseal`.
-2. Push this repository:
-   ```sh
-   git push -u origin main
-   ```
-3. In GitHub **Settings -> Pages**, choose **GitHub Actions** (using `.github/workflows/deploy.yml`) or **Deploy from branch `main`**.
+Pushed to the `main` branch of `drunkseal/drunkseal.github.io`. Automatically deployed to [https://drunkseal.github.io/](https://drunkseal.github.io/) via GitHub Actions.

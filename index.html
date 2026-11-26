@@ -3,232 +3,284 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="drunkseal — HPC, bare-metal, kernel, and real-time audio engineering portfolio styled like Ableton Live." />
-  <title>drunkseal.als — Ilia | HPC / Infra / Bare-Metal</title>
+  <meta name="description" content="Ilia (@drunkseal) — HPC, Linux Kernel, Bare-Metal, and Real-Time Audio Systems Engineer." />
+  <title>Ilia (@drunkseal) — HPC, Bare-Metal & Systems Engineer</title>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./css/ableton.css" />
 </head>
 <body>
-  <div class="daw-shell" id="daw-shell">
-    <!-- TOP TRANSPORT & STATUS BAR -->
-    <header class="transport-bar" role="banner">
-      <div class="transport-group transport-left">
-        <button class="icon-btn mobile-only" id="toggle-browser-btn" title="Toggle Browser Sidebar" aria-label="Toggle Browser Sidebar">
-          <span class="bar-glyph"></span>
-        </button>
+  <!-- HEADER / NAVBAR -->
+  <header class="site-header" role="banner">
+    <div class="header-inner container">
+      <a href="#hero" class="brand-link" aria-label="Ilia drunkseal Home">
+        <span class="live-bars" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+          <s></s><s></s><s></s><s></s>
+        </span>
+        <span class="brand-name">drunkseal</span>
+        <span class="brand-sub">/ Ilia</span>
+      </a>
 
-        <div class="brand-badge" data-info="Ableton-style Portfolio Set for @drunkseal (Ilia). Click any project clip to inspect its architecture in the Device Rack below.">
-          <span class="live-bars" aria-hidden="true">
-            <i></i><i></i><i></i><i></i>
-            <s></s><s></s><s></s><s></s>
-          </span>
-          <span class="set-name">drunkseal.als</span>
-        </div>
+      <nav class="site-nav" aria-label="Primary Navigation">
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#hobbies" class="nav-link">Hobbies</a>
+        <a href="#skills" class="nav-link">Stack</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
 
-        <div class="lcd-cluster">
-          <button class="pill-btn link-btn" id="link-btn" data-info="External GitHub link status: @drunkseal online.">LINK</button>
-          <div class="lcd-box bpm-box" data-info="Tempo (BPM). Adjusts the Web Audio groove & transport pulse speed when Play is active.">
-            <input type="number" id="bpm-input" min="60" max="180" value="128" step="1" aria-label="Tempo BPM" />
-            <span class="lcd-unit">BPM</span>
-          </div>
-          <div class="lcd-box sig-box" data-info="Time signature: 4/4.">4/4</div>
-        </div>
-
-        <div class="transport-controls" role="group" aria-label="Transport Controls">
-          <button class="transport-btn play-btn" id="play-btn" title="Play Ambient Synth & Beat (Space)" aria-pressed="false" data-info="Transport Play (Space): Starts optional Web Audio ambient groove & live beat meters. Click again or Stop to mute.">
-            <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><polygon points="3,2 14,8 3,14" /></svg>
-          </button>
-          <button class="transport-btn stop-btn" id="stop-btn" title="Stop Transport" data-info="Transport Stop: Halts audio playback and resets arrangement beat counter to 1.1.1.">
-            <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><rect x="3" y="3" width="10" height="10" /></svg>
-          </button>
-          <button class="transport-btn metronome-btn" id="metro-btn" title="Toggle Subtle Metronome Click" aria-pressed="false" data-info="Metronome Toggle: Adds a subtle Ableton-style hi-hat/woodblock click while transport is playing.">
-            <span class="metro-dots" aria-hidden="true"><b></b><b></b></span>
-          </button>
-        </div>
-
-        <div class="lcd-box position-box" id="beat-display" data-info="Arrangement Position (Bar . Beat . Sixteenth)">001 . 1 . 1</div>
-      </div>
-
-      <div class="transport-group transport-center">
-        <div class="view-switcher" role="tablist" aria-label="Workspace View">
-          <button class="view-tab active" id="tab-session" role="tab" aria-selected="true" data-view="session" data-info="Session View (Tab): Launch project clips across domain tracks and inspect them in the Device Rack.">
-            <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
-              <rect x="1.5" y="2" width="3" height="12" rx="0.5"/>
-              <rect x="6.5" y="2" width="3" height="12" rx="0.5"/>
-              <rect x="11.5" y="2" width="3" height="12" rx="0.5"/>
-            </svg>
-            <span>Session</span>
-          </button>
-          <button class="view-tab" id="tab-arrangement" role="tab" aria-selected="false" data-view="arrangement" data-info="Arrangement View (Tab): Chronological timeline of projects, systems, and personal milestones (2020–2026).">
-            <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
-              <rect x="1.5" y="2" width="13" height="3" rx="0.5"/>
-              <rect x="1.5" y="6.5" width="13" height="3" rx="0.5"/>
-              <rect x="1.5" y="11" width="13" height="3" rx="0.5"/>
-            </svg>
-            <span>Arrangement</span>
-          </button>
-        </div>
-
-        <nav class="quick-nav" aria-label="Quick Jumps">
-          <button class="nav-chip active" data-quick="all">Projects</button>
-          <button class="nav-chip" data-quick="about">Bio</button>
-          <button class="nav-chip" data-quick="education">Education</button>
-          <button class="nav-chip" data-quick="hobbies">Hobbies</button>
-        </nav>
-      </div>
-
-      <div class="transport-group transport-right">
-        <div class="telemetry-strip" data-info="System telemetry nod to JNAM low-latency JACK pipeline (48 kHz / 128 samples).">
-          <div class="cpu-meter">
-            <span class="cpu-label">CPU</span>
-            <span class="cpu-bar"><i id="cpu-fill"></i></span>
-            <span class="cpu-val" id="cpu-val">8%</span>
-          </div>
-          <span class="sample-badge">48.0 kHz</span>
-          <span class="sample-badge">128 smp</span>
-        </div>
-
-        <div class="external-links">
-          <a class="ext-pill" href="https://github.com/drunkseal" target="_blank" rel="noopener noreferrer" data-info="Open github.com/drunkseal in a new tab.">GitHub</a>
-          <a class="ext-pill accent" href="https://lebruit.ir" target="_blank" rel="noopener noreferrer" data-info="Visit lebruit.ir (Bruit online radio project).">lebruit.ir</a>
-        </div>
-      </div>
-    </header>
-
-    <!-- MAIN WORKSPACE -->
-    <div class="workspace-body">
-      <!-- LEFT LIVE BROWSER -->
-      <aside class="browser-panel" id="browser-panel" aria-label="Live Browser">
-        <div class="browser-header">
-          <span class="panel-title">BROWSER</span>
-          <button class="collapse-btn" id="browser-collapse-btn" title="Collapse Browser">‹</button>
-        </div>
-
-        <div class="browser-search-wrap">
-          <input type="search" id="clip-search" class="browser-search" placeholder="Search projects, Rust, CUDA..." aria-label="Search projects and tags" />
-        </div>
-
-        <div class="browser-scroll">
-          <div class="browser-section">
-            <div class="browser-section-label">CATEGORIES</div>
-            <ul class="browser-list" id="browser-categories" role="listbox" aria-label="Project Categories"></ul>
-          </div>
-
-          <div class="browser-section">
-            <div class="browser-section-label">PLACES / PERSONAL</div>
-            <ul class="browser-list" id="browser-places" role="listbox" aria-label="Personal Sections"></ul>
-          </div>
-
-          <div class="browser-section">
-            <div class="browser-section-label">ACTIVE TAGS</div>
-            <div class="tag-cloud" id="tag-cloud"></div>
-          </div>
-        </div>
-
-        <!-- ABLETON INFO VIEW (BOTTOM-LEFT) -->
-        <div class="info-view" id="info-view" aria-live="polite">
-          <div class="info-view-header">
-            <span class="info-dot"></span>
-            <span>INFO VIEW</span>
-          </div>
-          <p class="info-view-text" id="info-view-text">
-            Hover over any clip, track fader, or rack control to inspect details. Click a clip to launch it into the Device Rack.
-          </p>
-        </div>
-      </aside>
-
-      <!-- CENTER STAGE: SESSION / ARRANGEMENT + DEVICE RACK -->
-      <div class="center-column">
-        <main class="stage-area" id="stage-area">
-          <!-- SESSION VIEW -->
-          <section class="session-view active" id="session-view" aria-label="Session View">
-            <div class="session-grid-scroll">
-              <div class="session-grid" id="session-grid">
-                <!-- Populated dynamically by js/app.js -->
-              </div>
-            </div>
-          </section>
-
-          <!-- ARRANGEMENT VIEW -->
-          <section class="arrangement-view" id="arrangement-view" aria-label="Arrangement View" hidden>
-            <div class="arrangement-toolbar">
-              <span class="arr-hint">TIMELINE: 2020 — 2026</span>
-              <span class="arr-hint">Click any arrangement clip to inspect it in the Device Rack</span>
-            </div>
-            <div class="arrangement-scroll" id="arrangement-timeline">
-              <!-- Populated dynamically by js/app.js -->
-            </div>
-          </section>
-        </main>
-
-        <!-- BOTTOM DETAIL / DEVICE RACK -->
-        <section class="device-rack" id="device-rack" aria-label="Device Rack">
-          <div class="rack-header">
-            <div class="rack-breadcrumb" id="rack-breadcrumb">
-              <span class="rack-track-pill" id="rack-track-pill">01 HPC &amp; CFD</span>
-              <span class="rack-sep">›</span>
-              <span class="rack-clip-name" id="rack-clip-name">OpenDynamo</span>
-            </div>
-            <div class="rack-header-actions">
-              <span class="rack-hint" id="rack-hint">Drag/click knobs • Edit Education &amp; Hobbies in js/data.js</span>
-              <button class="collapse-btn" id="rack-collapse-btn" title="Toggle Device Rack Height">⌄</button>
-            </div>
-          </div>
-
-          <div class="device-chain" id="device-chain">
-            <!-- DEVICE 1: PROJECT / CLIP INSPECTOR -->
-            <article class="device-module inspector-device" id="inspector-device">
-              <div class="device-titlebar">
-                <span class="device-power on" title="Device Active"></span>
-                <span class="device-name" id="inspector-device-title">Project Inspector</span>
-                <span class="device-type-badge" id="inspector-badge">CUDA / RUST</span>
-              </div>
-              <div class="inspector-body" id="inspector-body">
-                <!-- Populated dynamically -->
-              </div>
-            </article>
-
-            <div class="signal-arrow" aria-hidden="true">›</div>
-
-            <!-- DEVICE 2: STACK EQ EIGHT -->
-            <article class="device-module eq-device" id="eq-device">
-              <div class="device-titlebar">
-                <span class="device-power on" title="EQ Eight Active"></span>
-                <span class="device-name">Stack EQ Eight</span>
-                <span class="device-type-badge" id="eq-active-band">ALL BANDS</span>
-              </div>
-              <div class="eq-body">
-                <canvas id="eq-canvas" width="320" height="132" aria-label="Interactive Skill Spectrum"></canvas>
-                <div class="eq-bands" id="eq-bands">
-                  <!-- Interactive EQ nodes populated by js/app.js -->
-                </div>
-              </div>
-            </article>
-
-            <div class="signal-arrow" aria-hidden="true">›</div>
-
-            <!-- DEVICE 3: SCOPE / MACROS & QUICK NOTES -->
-            <article class="device-module scope-device" id="scope-device">
-              <div class="device-titlebar">
-                <span class="device-power on" title="Oscilloscope Active"></span>
-                <span class="device-name">Macro &amp; Scope</span>
-                <span class="device-type-badge" id="scope-status">IDLE</span>
-              </div>
-              <div class="scope-body">
-                <canvas id="scope-canvas" width="230" height="80" aria-label="Signal Oscilloscope"></canvas>
-                <div class="macro-grid" id="macro-grid">
-                  <!-- 4 Interactive Ableton Macro Knobs -->
-                </div>
-              </div>
-            </article>
-          </div>
-        </section>
+      <div class="header-actions">
+        <a href="https://github.com/drunkseal" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline">
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="currentColor" aria-hidden="true">
+            <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <a href="https://lebruit.ir" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-accent">
+          <span>lebruit.ir ↗</span>
+        </a>
       </div>
     </div>
-  </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO SECTION -->
+    <section class="hero-section" id="hero">
+      <div class="container">
+        <div class="hero-panel">
+          <div class="panel-stripe" aria-hidden="true"></div>
+          <div class="hero-content">
+            <div class="hero-badge">
+              <span class="status-dot"></span>
+              <span>HPC • INFRA • BARE-METAL</span>
+            </div>
+            <h1 class="hero-title">
+              Hi, I'm <span class="accent-text">Ilia</span>.
+            </h1>
+            <p class="hero-subtitle">
+              Systems engineer building GPU-accelerated spectral CFD solvers, real-time Linux kernel modules, bare-metal ARM firmware, and low-latency audio pipelines.
+            </p>
+
+            <div class="hero-meta-strip">
+              <div class="meta-item">
+                <span class="meta-label">FOCUS</span>
+                <span class="meta-val">CUDA / HPC / Kernel / RT</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">LANGUAGES</span>
+                <span class="meta-val">C, C++, Rust, CUDA, Python</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">AUDIO DSP</span>
+                <span class="meta-val">JACK2 / PREEMPT_RT / NAM</span>
+              </div>
+              <div class="meta-item">
+                <span class="meta-label">WEB RADIO</span>
+                <span class="meta-val">lebruit.ir</span>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-primary">Browse Projects ↓</a>
+              <a href="https://github.com/drunkseal" target="_blank" rel="noopener noreferrer" class="btn btn-outline">GitHub Profile ↗</a>
+              <a href="#about" class="btn btn-subtle">About &amp; Background</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section class="section projects-section" id="projects">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-title-wrap">
+            <span class="section-index">01</span>
+            <div>
+              <h2 class="section-title">Showcase Projects</h2>
+              <p class="section-desc">Open source software across scientific computing, kernel modules, bare-metal firmware, and audio tools.</p>
+            </div>
+          </div>
+
+          <!-- Ableton-styled segmented filter bar -->
+          <div class="filter-bar" role="tablist" aria-label="Project Categories">
+            <button class="filter-tab active" data-filter="all" role="tab" aria-selected="true">
+              All Projects <span class="tab-count" id="count-all">0</span>
+            </button>
+            <button class="filter-tab" data-filter="hpc" role="tab" aria-selected="false">
+              HPC &amp; CFD <span class="tab-count" id="count-hpc">0</span>
+            </button>
+            <button class="filter-tab" data-filter="kernel" role="tab" aria-selected="false">
+              Kernel &amp; Systems <span class="tab-count" id="count-kernel">0</span>
+            </button>
+            <button class="filter-tab" data-filter="audio" role="tab" aria-selected="false">
+              Audio &amp; DSP <span class="tab-count" id="count-audio">0</span>
+            </button>
+            <button class="filter-tab" data-filter="systems" role="tab" aria-selected="false">
+              Embedded &amp; Tools <span class="tab-count" id="count-systems">0</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Populated dynamically by js/app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section about-section" id="about">
+      <div class="container">
+        <div class="section-title-wrap">
+          <span class="section-index">02</span>
+          <div>
+            <h2 class="section-title">About &amp; Background</h2>
+            <p class="section-desc">Engineering principles, hardware fascination, and development philosophy.</p>
+          </div>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-card main-about">
+            <h3 class="about-heading">Systems &amp; High-Performance Computing</h3>
+            <div class="about-text" id="about-paragraphs">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <div class="about-card specs-card">
+            <h3 class="about-heading">Key Technical Pillars</h3>
+            <ul class="specs-list">
+              <li>
+                <strong>High-Order Numerical Solvers:</strong> Developing Flux Reconstruction (FR P=3) spectral-element algorithms for compressible Navier-Stokes with NVRTC runtime JIT compilation in Rust and CUDA.
+              </li>
+              <li>
+                <strong>Linux Kernel &amp; Hardware Telemetry:</strong> Writing out-of-tree kernel modules for Embedded Controllers (MSI DragonEC) exposing fan curves and thermal sensors via standard <code>hwmon</code>.
+              </li>
+              <li>
+                <strong>Real-Time Audio DSP:</strong> Building sub-3ms guitar modeling workflows (JNAM) on PREEMPT_RT Linux kernels using JACK2, LV2, and zero-latency convolution.
+              </li>
+              <li>
+                <strong>Lean Bare-Metal:</strong> Writing static zero-heap schedulers and firmware skeletons for ARM Cortex-M4 (STM32F407VG) built with Meson and GCC cross-compilers.
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION SECTION -->
+    <section class="section education-section" id="education">
+      <div class="container">
+        <div class="section-title-wrap">
+          <span class="section-index">03</span>
+          <div>
+            <h2 class="section-title">Education &amp; Academic Work</h2>
+            <p class="section-desc">University background, laboratory research, and computational engineering foundations.</p>
+          </div>
+        </div>
+
+        <div class="education-grid" id="education-grid">
+          <!-- Populated dynamically from js/data.js (easily editable) -->
+        </div>
+      </div>
+    </section>
+
+    <!-- HOBBIES SECTION -->
+    <section class="section hobbies-section" id="hobbies">
+      <div class="container">
+        <div class="section-title-wrap">
+          <span class="section-index">04</span>
+          <div>
+            <h2 class="section-title">Hobbies &amp; Personal Interests</h2>
+            <p class="section-desc">Music production, electric guitar, retro gaming handhelds, and hardware tinkering.</p>
+          </div>
+        </div>
+
+        <div class="hobbies-grid" id="hobbies-grid">
+          <!-- Populated dynamically from js/data.js (easily editable) -->
+        </div>
+      </div>
+    </section>
+
+    <!-- TECHNICAL SKILLS / STACK SECTION -->
+    <section class="section skills-section" id="skills">
+      <div class="container">
+        <div class="section-title-wrap">
+          <span class="section-index">05</span>
+          <div>
+            <h2 class="section-title">Technical Stack &amp; Skills</h2>
+            <p class="section-desc">Languages, libraries, kernel subsystems, and developer toolchain.</p>
+          </div>
+        </div>
+
+        <div class="skills-grid" id="skills-grid">
+          <!-- Populated dynamically from js/data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT & CHANNELS SECTION -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-card">
+          <div class="contact-header">
+            <span class="section-index">06</span>
+            <div>
+              <h2 class="section-title">Get in Touch / Links</h2>
+              <p class="section-desc">Feel free to connect for open-source collaborations, systems engineering, or CFD discussions.</p>
+            </div>
+          </div>
+
+          <div class="channels-grid">
+            <a href="https://github.com/drunkseal" target="_blank" rel="noopener noreferrer" class="channel-box">
+              <span class="channel-label">GITHUB</span>
+              <span class="channel-val">github.com/drunkseal</span>
+              <span class="channel-sub">Repositories, stars &amp; contributions</span>
+            </a>
+            <a href="https://lebruit.ir" target="_blank" rel="noopener noreferrer" class="channel-box accent">
+              <span class="channel-label">ONLINE RADIO</span>
+              <span class="channel-val">lebruit.ir ↗</span>
+              <span class="channel-sub">Independent live audio stream</span>
+            </a>
+            <a href="https://x.com/drunkseal" target="_blank" rel="noopener noreferrer" class="channel-box">
+              <span class="channel-label">X / TWITTER</span>
+              <span class="channel-val">@drunkseal ↗</span>
+              <span class="channel-sub">Occasional tech updates &amp; thoughts</span>
+            </a>
+            <a href="mailto:iliaalizadee@gmail.com" class="channel-box">
+              <span class="channel-label">EMAIL</span>
+              <span class="channel-val">iliaalizadee@gmail.com</span>
+              <span class="channel-sub">Direct contact for engineering</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <span class="live-bars small" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+          <s></s><s></s><s></s><s></s>
+        </span>
+        <span class="footer-title">Ilia (@drunkseal)</span>
+        <span class="footer-sep">•</span>
+        <span class="footer-note">Designed in the style of Ableton Live (Light Palette)</span>
+      </div>
+      <div class="footer-links">
+        <a href="#hero">Back to Top ↑</a>
+        <a href="https://github.com/drunkseal" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://lebruit.ir" target="_blank" rel="noopener noreferrer">lebruit.ir</a>
+      </div>
+    </div>
+  </footer>
 
   <script type="module" src="./js/app.js"></script>
 </body>
