@@ -329,7 +329,7 @@ a:hover {
   padding: 5px;
   background: var(--bg-card-subtle);
   border: 1px solid var(--border-mid);
-  border-radius: var(--radius-sm);
+  border-radius: 50%;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
 }
 
@@ -338,7 +338,8 @@ a:hover {
   width: 156px;
   height: 156px;
   object-fit: cover;
-  border-radius: var(--radius-xs);
+  object-position: center;
+  border-radius: 50%;
   border: 1px solid var(--border-light);
 }
 
