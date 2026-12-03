@@ -308,6 +308,40 @@ a:hover {
   padding: 36px 40px;
 }
 
+.hero-top-grid {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 26px;
+}
+
+.hero-intro {
+  flex: 1;
+  min-width: 0;
+}
+
+.hero-avatar-wrap {
+  flex-shrink: 0;
+}
+
+.hero-avatar-frame {
+  padding: 5px;
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border-mid);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.hero-avatar {
+  display: block;
+  width: 156px;
+  height: 156px;
+  object-fit: cover;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-light);
+}
+
 .hero-badge {
   display: inline-flex;
   align-items: center;
@@ -347,7 +381,7 @@ a:hover {
 
 .hero-subtitle {
   max-width: 780px;
-  margin: 0 0 26px;
+  margin: 0;
   font-size: 16px;
   color: var(--text-secondary);
   line-height: 1.6;
@@ -993,6 +1027,16 @@ a:hover {
 @media (max-width: 860px) {
   .hero-content {
     padding: 26px 22px;
+  }
+  .hero-top-grid {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+    gap: 18px;
+    margin-bottom: 22px;
+  }
+  .hero-avatar {
+    width: 120px;
+    height: 120px;
   }
   .hero-title {
     font-size: 30px;
