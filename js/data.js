@@ -27,7 +27,7 @@ export const SKILL_CATEGORIES = [
   {
     category: "Languages",
     color: "#ff5500", // Ableton Orange
-    skills: ["C", "C++", "Rust", "CUDA", "Python", "Java", "Assembly (ARM/Cortex-M)", "Shell / Bash"]
+    skills: ["C", "C++", "Rust", "CUDA", "Verilog", "Python", "Java", "Assembly (ARM/Cortex-M)", "Shell / Bash"]
   },
   {
     category: "Kernel & Bare-Metal",
@@ -42,7 +42,7 @@ export const SKILL_CATEGORIES = [
   {
     category: "Real-Time Audio & DSP",
     color: "#8844cc", // Ableton Purple
-    skills: ["JACK2 Audio", "LV2 Plugins", "Neural Amp Modeler (NAM)", "YIN Pitch Detection", "Zero-Latency IR Convolution", "Web Audio API", "Real-Time SSE"]
+    skills: ["JACK2 Audio", "LV2 Plugins", "Neural Amp Modeler (NAM)", "I2S / FPGA Audio DSP", "YIN Pitch Detection", "Zero-Latency IR Convolution", "Web Audio API", "Real-Time SSE"]
   },
   {
     category: "Embedded & Tooling",
@@ -111,6 +111,26 @@ export const PROJECTS = [
       "Silent tuning feature: mutes master audio and pauses NAM processing during instrument tuning."
     ],
     tags: ["Audio", "JACK2", "LV2", "PREEMPT_RT", "YIN Algorithm", "DSP"]
+  },
+  {
+    id: "skream",
+    title: "Skream",
+    subtitle: "Synthesizable Verilog Neural Amp Modeler (NAM A2) for FPGAs",
+    category: "audio",
+    categoryLabel: "Audio & DSP",
+    color: "#22aa55",
+    language: "Verilog + Python",
+    githubUrl: "https://github.com/drunkseal/skream",
+    liveUrl: null,
+    summary:
+      "An open-source, synthesizable Verilog implementation of Neural Amp Modeler Architecture 2 (A2) for ultra-low latency real-time digital guitar amplifier and distortion emulation on FPGAs and ASICs over I2S.",
+    highlights: [
+      "Full Q1.15 signed fixed-point pipeline with 32-bit internal MAC accumulators and saturation protection.",
+      "6 cascaded dilated causal convolution layers (dilations 1 to 32) with dual-port BRAM delay buffers and PReLU activations.",
+      "Standard Philips I2S receiver and transmitter interfaces for direct ADC/DAC codec integration.",
+      "Includes a self-checking Icarus Verilog testbench and Python script to quantize .nam models to Q1.15 hex."
+    ],
+    tags: ["Verilog", "FPGA", "NAM", "I2S", "Q1.15 Fixed-Point", "DSP"]
   },
   {
     id: "arkana",

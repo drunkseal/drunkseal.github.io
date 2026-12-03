@@ -8,7 +8,7 @@ A clean, modern personal portfolio showcasing open-source projects across:
 - **HPC & CFD:** GPU spectral-element (Flux Reconstruction P=3) compressible Navier-Stokes solvers (Rust + CUDA NVRTC runtime JIT).
 - **Linux Kernel & RT:** MSI Embedded Controller management kernel module (hwmon/sysfs), Orange Pi Zero 2 mainline 6.12 + PREEMPT_RT patchset.
 - **Bare-Metal & RTOS:** Zero-heap Cortex-M4F firmware (STM32F407VG) in C and Meson.
-- **Audio & DSP:** Sub-3ms real-time neural amp modeling with SSE YIN chromatic tuner (JNAM) and independent web radio (`lebruit.ir`).
+- **Audio & DSP:** Sub-3ms real-time neural amp modeling with SSE YIN chromatic tuner (JNAM), synthesizable Verilog NAM A2 for FPGAs (Skream), and independent web radio (`lebruit.ir`).
 - **Embedded & Tools:** DRM/KMS & Wayland handheld launcher in Rust + Slint (Arkana), UDP wireless drawing tablet daemon (PaintStream).
 - **Personal Sections:** Dedicated Education, Hobbies, Technical Stack, and Contact sections.
 
